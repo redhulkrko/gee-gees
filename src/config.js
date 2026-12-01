@@ -1,60 +1,120 @@
-// All the settings in one place. Tweak the game from here.
+// ============================================================
+// SETTINGS
+// Every number the race uses lives here, so you can tweak the
+// race without touching the game code.
+// Times are in milliseconds (ms): 1000 ms = 1 second.
+// Speeds are in pixels per second (px/s).
+// ============================================================
 
 export default {
-  // Game size (scaled to fit the TV)
+  // The size the game is designed at. Phaser stretches it to fit
+  // any screen, keeping the same shape (16:9, like a TV).
   width: 1920,
   height: 1080,
 
-  // Size of ONE frame in your spritesheets
-  frame: { width: 32, height: 32 },
+  // ----- Picture files -----
+  files: {
+    horse: 'assets/medres/horse-{n}.png',     // {n} gets swapped for 0, 1, 2 ... 19
+    horseFrameSize: { width: 245, height: 200 },  // size of ONE picture in a horse sheet
+    numberOfHorseSheets: 20,                  // how many horse sheets there are (horse-0 to horse-19)
+    fence: 'assets/lowres/jumpfence1.png',
+    track: 'assets/lowres/grasstrack1.png',
+    finishLine: 'assets/compressed/finishline.png'
+  },
 
-  // Spritesheets to load. The key is what players.json uses in "sprite"
-  sheets: [
-    { key: 'enemy1', path: 'assets/enemy1.png' },
-    { key: 'enemy2', path: 'assets/enemy2.png' },
-    { key: 'enemy3', path: 'assets/enemy3.png' }
-  ],
-
-  // Frame ranges for each animation (same for every sheet)
+  // ----- Animations -----
+  // Each horse sheet is a grid of pictures, numbered from 0
+  // (left to right, then down a row). "frames" lists which pictures
+  // to play, in order. "frameRate" = pictures per second.
+  // "repeat: -1" = loop forever, "repeat: 0" = play once.
   animations: {
-    walk: { start: 0,  end: 3,  frameRate: 6,  repeat: -1 },
-    run:  { start: 4,  end: 7,  frameRate: 10, repeat: -1 },
-    jump: { start: 8,  end: 11, frameRate: 10, repeat: 0 },
-    fall: { start: 12, end: 15, frameRate: 10, repeat: 0 }
+    trot:   { frames: [26, 27, 28, 29, 30, 31, 32, 33], frameRate: 10, repeat: -1 },
+    gallop: { frames: [2, 3, 4, 5, 6, 7, 8, 9, 10, 0, 1], frameRate: 18, repeat: -1 },
+    jump:   { frames: [4, 11, 12, 13, 14, 15, 16, 17, 18, 1], frameRate: 14, repeat: 0 },
+    fall:   { frames: [20, 21, 22, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26], frameRate: 10, repeat: 0 }
   },
 
-  // The track area for perspective (as a fraction of screen height)
+  // How many horses run. A random number between these two.
+  numberOfRunners: { min: 8, max: 20 },
+
+  // ----- The track -----
+  // "top" and "bottom" are how far down the screen (in pixels) a horse's
+  // feet can be. Near the top = far away, so drawn smaller.
+  // Near the bottom = close up, so drawn bigger.
   track: {
-    top: 0.45,       // far edge of the track (sprites smallest)
-    bottom: 0.95,    // near edge of the track (sprites biggest)
-    minScale: 1.5,
-    maxScale: 4
+    top: 560,
+    bottom: 1020,
+    smallestSize: 1.2,     // how big a horse is drawn at the top (1 = normal size)
+    biggestSize: 2,        // how big a horse is drawn at the bottom
+    pictureScale: 5,       // the grass picture is tiny, so it's drawn 5x bigger
+    pictureHeight: 300     // height of the grass picture before it's made bigger
   },
 
+  // ----- How fast the ground scrolls past -----
+  // The "camera" follows the horses, so the grass scrolls left.
+  // Scroll speed = baseScrollSpeed x the current section's trackSpeed.
+  baseScrollSpeed: 540,
+  raceSections: {
+    trot:         { trackSpeed: 0.3 },                   // walking up to the start
+    firstFurlong: { trackSpeed: 1.2, legSpeed: 1 },      // first part of the race
+    midRace:      { trackSpeed: 1.4, legSpeed: 1.17 },   // middle part
+    lastFurlong:  { trackSpeed: 1.6, legSpeed: 1.44 },   // the home straight
+    finished:     { trackSpeed: 0.2 }                    // after the winner crosses the line
+  },
+  // legSpeed = how much faster the gallop animation plays in that section
+  startingTrackSpeed: 0.9,     // trackSpeed at the moment the race starts
+  speedChangeSmoothness: 0.5,  // how quickly the scroll speed changes (bigger = quicker)
+
+  // ----- Race timings -----
   race: {
-    walkDuration: 5000,                    // ms of walking before the race starts
-    walkSpeed: 30,
-    startX: 100,                           // where runners start
-    jumpHeight: 40,                        // multiplied by sprite scale
-    boostAmount: 100,                      // extra speed after a good jump
-    boostDuration: 1000,
-    fallSlideSpeed: 150                    // used when scrolling is OFF
+    trotTime: 18000,                        // how long the horses trot before the race starts
+    numberOfFences: 9,
+    timeBetweenFences: { min: 15000, max: 17000 },
+    timeBeforeSecondLastFence: 20000,       // a longer gap here
+    timeBeforeLastFence: 8500,              // a shorter gap here
+    midRaceStartsAfterFence: 3,             // the middle section starts after this fence...
+    sectionChangeDelay: 7000,               // ...plus this long (same for the home straight)
+    timeToFinishLine: 14000,                // from the last fence to the finish line appearing
+    decisionInterval: 700                   // how often every horse decides what to do next
   },
 
-  // The single long hurdle across the track (one image: assets/hedge-jump.png)
-  hurdle: {
-    scale: 0.83,                        // sized so the back panel sits on the far edge of the track
-    startX: 0.75,                       // starting position (fraction of screen width)
-    speed: 100,                         // how fast it moves left
-    jumpRange: 20,                      // how close a runner gets before jumping (x sprite scale)
-    respawnGap: { min: 200, max: 1200 } // extra distance off-screen before it comes round again
+  // ----- How horses behave -----
+  // "Forward speed" here means speed ON SCREEN compared with the scrolling
+  // grass: positive = pulling ahead, negative = dropping back.
+  horse: {
+    speedChange: 10,            // how much a horse speeds up or slows down at each decision
+    slowestSpeed: -30,          // limits on forward speed
+    fastestSpeed: 60,
+    maxUpDownSpeed: 30,         // how fast a horse can wander up or down the track
+    personalSpaceWidth: 210,    // how close another horse can get before this one moves away
+    personalSpaceHeight: 20,    //   (both are multiplied by the horse's size)
+    moveAwaySpeed: 40,          // how fast it moves out of the way
+    keepLeaderOnScreenPull: 0.05,  // how hard the whole pack is pulled to keep the leader on screen
+    catchUpPush: 5,             // push for a horse about to fall off the left edge
+    secondWindBoost: 10,        // extra speed at each decision on the home straight
+    pulledMuscleSlowdown: 5,    // speed lost at each decision with a pulled muscle
+    retiringSlowdown: 20,       // speed lost at each decision when giving up
+    legSpeedRange: [0.9, 1.1]   // every horse's legs move at a slightly different speed
   },
 
-  // Scrolling background option
-  scroll: {
-    enabled: true,          // false = static background, runners cross the screen
-    backgroundSpeed: 40,    // slower than the track = sense of distance (parallax)
-    trackSpeed: 160,        // set this near the AVERAGE speed in players.json
-    edgeMargin: 100         // keeps runners this far from the screen edges
+  // Where fences and the finish line appear, and how big they're drawn
+  fence: {
+    size: 5,
+    heightOnScreen: 750,
+    jumpDistance: 60      // how close (x horse size) a horse gets before it jumps
+  },
+  finishLine: { size: 0.75, heightOnScreen: 890 },
+
+  // ----- Luck at each fence -----
+  // Chance of each thing happening to a horse at a fence.
+  // 1 / 41 means "1 in 41". These come from the original dice rolls.
+  jumpChances: {
+    fall: 1 / 41,
+    stumble: 3 / 41,             // slows down a lot, but keeps going
+    pulledMuscle: 3 / 121,       // only if it's past the middle of the screen
+    retire: 1 / 121,             // gives up
+    secondWind: 3 / 121,         // only if it's near the back: a burst of speed later
+    badLuckDelay: [500, 10000],  // pulled muscle / retire / second wind happen after this long
+    minHorsesLeft: 4             // no more falls, pulls or retirements once this few are left
   }
 };

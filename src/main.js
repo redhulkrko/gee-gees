@@ -1,18 +1,23 @@
+// ============================================================
+// START HERE
+// This file starts the game. It tells Phaser how big the game is,
+// how to fit it on the screen, and which scenes to use.
+// A "scene" is one screen of the game (like a level).
+// ============================================================
+
 import config from './config.js';
-import PreloadScene from './scenes/PreloadScene.js';
-import GameScene from './scenes/GameScene.js';
-import AnimationTestScene from './scenes/AnimationTestScene.js';
+import LoadingScene from './scenes/LoadingScene.js';
+import RaceScene from './scenes/RaceScene.js';
 
 new Phaser.Game({
-  type: Phaser.AUTO,
+  type: Phaser.AUTO,              // let Phaser pick the best way to draw
   width: config.width,
   height: config.height,
   backgroundColor: '#000000',
-  pixelArt: true,                         // keeps pixel sprites sharp when scaled
-  physics: { default: 'arcade' },
+  pixelArt: true,                 // keeps small pixel pictures sharp instead of blurry when made bigger
   scale: {
-    mode: Phaser.Scale.FIT,               // fit any screen, keep 16:9 shape
-    autoCenter: Phaser.Scale.CENTER_BOTH
+    mode: Phaser.Scale.FIT,               // stretch to fit the screen, keeping the shape
+    autoCenter: Phaser.Scale.CENTER_BOTH  // and put it in the middle
   },
-  scene: [PreloadScene, GameScene, AnimationTestScene]   // PreloadScene runs first
+  scene: [LoadingScene, RaceScene]        // the first one in the list runs first
 });
