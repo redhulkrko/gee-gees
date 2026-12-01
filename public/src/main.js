@@ -7,7 +7,9 @@
 
 import config from './config.js';
 import LoadingScene from './scenes/LoadingScene.js';
+import LobbyScene from './scenes/LobbyScene.js';
 import RaceScene from './scenes/RaceScene.js';
+import AnimationTestScene from './scenes/AnimationTestScene.js';
 
 new Phaser.Game({
   type: Phaser.AUTO,              // let Phaser pick the best way to draw
@@ -19,5 +21,8 @@ new Phaser.Game({
     mode: Phaser.Scale.FIT,               // stretch to fit the screen, keeping the shape
     autoCenter: Phaser.Scale.CENTER_BOTH  // and put it in the middle
   },
-  scene: [LoadingScene, RaceScene]        // the first one in the list runs first
+  // All the scenes. The first one in the list runs first:
+  //   Loading -> Lobby (waiting room) -> Race -> back to Lobby
+  //   AnimationTest is only used when the address ends with ?test
+  scene: [LoadingScene, LobbyScene, RaceScene, AnimationTestScene]
 });

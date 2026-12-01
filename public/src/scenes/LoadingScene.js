@@ -1,7 +1,7 @@
 // ============================================================
 // LOADING SCENE
 // Runs first. Loads all the pictures, makes the animations,
-// then starts the race.
+// then opens the lobby.
 // ============================================================
 
 import config from '../config.js';
@@ -38,7 +38,11 @@ export default class LoadingScene extends Phaser.Scene {
   // create() runs automatically once everything has loaded
   create() {
     this.makeHorseAnimations();
-    this.scene.start('RaceScene');   // move on to the race
+
+    // Add ?test to the end of the address to open the animation test scene.
+    // Otherwise, go to the lobby (the waiting room)
+    const testing = new URLSearchParams(window.location.search).has('test');
+    this.scene.start(testing ? 'AnimationTestScene' : 'LobbyScene');
   }
 
   // Makes trot / gallop / jump / fall for every horse.

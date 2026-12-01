@@ -1,0 +1,74 @@
+/* ============================================================
+   PHONE STYLES
+   How the phone page looks: big buttons, easy to tap.
+   ============================================================ */
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: #1d5c2e;           /* dark green, like the TV */
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  touch-action: manipulation;    /* stops double-tap zooming */
+  user-select: none;             /* stops text getting highlighted when tapping */
+}
+
+h1 { font-size: 40px; margin: 10px 0 30px; }
+h2 { font-size: 28px; }
+
+label {
+  display: block;
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 14px;
+  font-size: 24px;
+  text-align: center;
+  border: none;
+  border-radius: 10px;
+}
+
+#code-box { text-transform: uppercase; letter-spacing: 8px; }
+
+button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 16px;
+  font-size: 22px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  background: #ffe066;           /* yellow */
+  color: #222;
+}
+
+button:disabled { opacity: 0.35; }
+
+/* The two side-by-side choices: Auto / Manual */
+.choice { display: flex; gap: 10px; }
+.choice button { background: #3e7d4f; color: white; }
+.choice button.picked { background: #ffe066; color: #222; }
+
+/* Extra-big race buttons */
+.big { padding: 30px; font-size: 32px; }
+.boost { background: #ff7b39; }
+.jump { background: #4fc3f7; }
+
+/* JUMP flashes when a fence is coming */
+.jump.ready { animation: flash 0.3s infinite alternate; }
+@keyframes flash { to { background: #ffffff; } }
+
+.news { font-size: 26px; font-weight: bold; min-height: 64px; }
+.small { font-size: 16px; opacity: 0.8; }
+.error { color: #ffb3b3; font-weight: bold; }
+
+[hidden] { display: none !important; }

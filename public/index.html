@@ -6,7 +6,10 @@
   <style>
     html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
   </style>
+  <!-- The game engine -->
   <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.min.js"></script>
+  <!-- Lets the TV talk to the server (the server provides this file) -->
+  <script src="/socket.io/socket.io.js"></script>
 </head>
 <body>
   <script type="module" src="src/main.js"></script>

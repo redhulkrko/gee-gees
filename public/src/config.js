@@ -105,6 +105,18 @@ export default {
   },
   finishLine: { size: 0.75, heightOnScreen: 890 },
 
+  // ----- Players (people on phones) -----
+  players: {
+    boostAmount: 120,          // extra forward speed while boosting
+    boostTime: 3000,           // how long a boost lasts (ms). Each player gets ONE boost per race
+    jumpWarningDistance: 1000, // manual jumpers: the JUMP button lights up when the fence is this
+                               //   many pixels ahead (about 1.3 seconds at full speed)
+    perfectJumpDistance: 300,  // pressing JUMP when the fence is closer than this = a perfect jump
+                               //   (about 0.4 seconds). Further away = an early jump (normal luck)
+    missedJumpFallChance: 0.25, // manual jumpers who don't press JUMP in time: 1 in 4 fall
+    perfectJumpSpeed: [20, 60]  // a perfectly timed jump lands with a speed between these
+  },
+
   // ----- Luck at each fence -----
   // Chance of each thing happening to a horse at a fence.
   // 1 / 41 means "1 in 41". These come from the original dice rolls.
