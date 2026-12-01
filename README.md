@@ -30,6 +30,17 @@ Live Server won't work any more: phones need the server to talk to the TV.
 
 Add `?test` to the end of the TV address (for example `http://localhost:3000/?test`) to check animation frame numbers. It shows the whole horse sheet with numbered frames: blue boxes are the frames in the current animation, and a yellow box marks the frame showing right now. The keys are listed on screen.
 
+## Layout editor
+
+Add `?layout` to the end of the TV address (for example `http://localhost:3000/?layout`) to line things up without running a race. It shows the grass, a fence, the finish line and three horses (back, middle and front of the track), standing still, with guide lines for the far and near edges of the track.
+
+- **1–9, 0 or TAB**: pick a setting (track edges, horse sizes, grass size, fence size, height and jump distance, finish line size and height)
+- **UP / DOWN**: change it (hold **SHIFT** for 10× steps). You see the change straight away
+- **Drag a horse** with the mouse to see its size anywhere on the track
+- **C**: copy the numbers, ready to paste into `public/src/config.js`
+
+Changes in the editor aren't saved by themselves: refreshing goes back to what's in `config.js`.
+
 ## Files
 
 | File | What it does |
@@ -43,6 +54,7 @@ Add `?test` to the end of the TV address (for example `http://localhost:3000/?te
 | `public/src/scenes/LobbyScene.js` | The waiting room: room code, QR code, list of players |
 | `public/src/scenes/RaceScene.js` | Runs the race |
 | `public/src/scenes/AnimationTestScene.js` | The `?test` frame checker |
+| `public/src/scenes/LayoutScene.js` | The `?layout` editor |
 | `public/src/objects/Horse.js` | One horse |
 | `public/phone/` | The phone controller page |
 

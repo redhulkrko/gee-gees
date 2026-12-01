@@ -40,10 +40,14 @@ export default class LoadingScene extends Phaser.Scene {
     this.makeStandInsForMissingPictures();
     this.makeHorseAnimations();
 
-    // Add ?test to the end of the address to open the animation test scene.
-    // Otherwise, go to the lobby (the waiting room)
-    const testing = new URLSearchParams(window.location.search).has('test');
-    this.scene.start(testing ? 'AnimationTestScene' : 'LobbyScene');
+    // Which scene to open, from the end of the address:
+    //   ?test    - the animation test scene (check frame numbers)
+    //   ?layout  - the layout editor (line up the track, fences and finish line)
+    //   nothing  - the lobby (the waiting room), for a normal game
+    const address = new URLSearchParams(window.location.search);
+    if (address.has('test')) this.scene.start('AnimationTestScene');
+    else if (address.has('layout')) this.scene.start('LayoutScene');
+    else this.scene.start('LobbyScene');
   }
 
   // If any pictures didn't load (e.g. not added yet), draw simple stand-ins
