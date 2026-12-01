@@ -101,8 +101,9 @@ export default {
 
   // Where fences and the finish line appear, and how big they're drawn
   fence: {
-    size: 5,
-    heightOnScreen: 750,
+    size: 0.74,           // 1 = the picture's real size. At 0.74 the hedge's back panel sits on the
+                          //   far edge of the track (y 560) and its front panel just below the near edge
+    heightOnScreen: 750,  // where the MIDDLE of the fence picture goes, down the screen
     jumpDistance: 60      // how close (x horse size) a horse gets before it jumps
   },
   finishLine: { size: 0.75, heightOnScreen: 890 },
