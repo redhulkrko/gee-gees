@@ -28,6 +28,8 @@ export default class PreloadScene extends Phaser.Scene {
     // Animations are shared by every scene, so make them once here
     createAnimations(this, config.sheets.map(sheet => sheet.key));
 
-    this.scene.start('GameScene');
+    // Add ?test to the address to open the animation test scene instead
+    const params = new URLSearchParams(window.location.search);
+    this.scene.start(params.has('test') ? 'AnimationTestScene' : 'GameScene');
   }
 }
