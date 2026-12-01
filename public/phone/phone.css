@@ -67,6 +67,9 @@ button:disabled { opacity: 0.35; }
 .jump.ready { animation: flash 0.3s infinite alternate; }
 @keyframes flash { to { background: #ffffff; } }
 
+/* JUMP NOW: bright green and flashing faster */
+.jump.now { background: #4cff6a; animation: flash 0.12s infinite alternate; }
+
 .news { font-size: 26px; font-weight: bold; min-height: 64px; }
 .small { font-size: 16px; opacity: 0.8; }
 .error { color: #ffb3b3; font-weight: bold; }

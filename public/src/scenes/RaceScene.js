@@ -289,7 +289,7 @@ export default class RaceScene extends Phaser.Scene {
   checkForJumps() {
     this.fences.forEach(fence => {
       this.horsesStillRacing().forEach(horse => {
-        if (horse.lastFenceJumped === fence) return;   // already jumped this one
+        if (horse.fencesJumped.has(fence)) return;   // already jumped this one
 
         const distanceToFence = fence.x - horse.x;    // positive = the fence is in front
 
@@ -313,6 +313,13 @@ export default class RaceScene extends Phaser.Scene {
       this.tellPlayer(horse, 'you:fenceComing');
     }
 
+    // Fence close enough for a perfect jump: tell them NOW (once per fence)
+    const inPerfectZone = distanceToFence > 0 && distanceToFence <= config.players.perfectJumpDistance;
+    if (inPerfectZone && horse.toldToJumpNow !== fence) {
+      horse.toldToJumpNow = fence;
+      this.tellPlayer(horse, 'you:jumpNow');
+    }
+
     // Reached the fence without pressing JUMP: a clumsy jump
     if (distanceToFence <= 0) {
       this.jump(horse, fence, 'missed');
@@ -323,7 +330,7 @@ export default class RaceScene extends Phaser.Scene {
   // Close to the fence = perfect jump. Further away = early jump.
   playerPressedJump(horse) {
     const fence = horse.fenceToJump;
-    if (!fence || !fence.active || horse.lastFenceJumped === fence || !horse.isStillRacing()) return;
+    if (!fence || !fence.active || horse.fencesJumped.has(fence) || !horse.isStillRacing()) return;
 
     const distanceToFence = fence.x - horse.x;
     const timing = distanceToFence <= config.players.perfectJumpDistance ? 'perfect' : 'early';

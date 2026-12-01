@@ -51,7 +51,7 @@ export default class Horse extends Phaser.GameObjects.Sprite {
     this.forwardSpeed = 0;       // speed left/right on screen (see the note at the top)
     this.upDownSpeed = 0;        // speed up/down the track
     this.status = 'trotting';    // what it's doing (see the list at the top)
-    this.lastFenceJumped = null; // remembers the last fence, so it only jumps each fence once
+    this.fencesJumped = new Set(); // every fence it has jumped, so it only jumps each fence once
 
     // Each horse's legs move at a slightly different speed, so they don't all look the same
     this.personalLegSpeed = Phaser.Math.FloatBetween(...settings.legSpeedRange);
@@ -229,7 +229,7 @@ export default class Horse extends Phaser.GameObjects.Sprite {
   //                    'missed'  - manual player didn't press JUMP in time (more likely to fall)
   // Gives back what happened: 'fell', 'stumbled', 'perfect' or 'cleared'
   jumpFence(fence, allowBadLuck, timing = 'auto') {
-    this.lastFenceJumped = fence;
+    this.fencesJumped.add(fence);
     this.playAnimation('jump');
 
     // When the jump animation ends, either fall over or carry on galloping

@@ -102,8 +102,7 @@ find('boost-button').onclick = () => sendAction('boost');
 
 find('jump-button').onclick = () => {
   sendAction('jump');
-  find('jump-button').disabled = true;   // one press per fence
-  find('jump-button').classList.remove('ready');
+  resetJumpButton();   // one press per fence
 };
 
 // Shows a message in big letters
@@ -156,14 +155,33 @@ socket.on('you:horse', ({ number, jumpMode: mode }) => {
 socket.on('you:fenceComing', () => {
   find('jump-button').disabled = false;
   find('jump-button').classList.add('ready');
-  showNews('Fence coming... JUMP!');
-  navigator.vibrate?.(100);   // buzz the phone (if it can)
+  showNews('Fence coming... get ready!');
+  navigator.vibrate?.(80);   // a short buzz: get ready (phones that can buzz)
 });
+
+// Manual jumpers: the fence is right there, press JUMP now for a perfect jump!
+// A long buzz, and the button changes colour and text
+socket.on('you:jumpNow', () => {
+  const button = find('jump-button');
+  if (button.disabled) return;   // already pressed for this fence
+
+  button.textContent = 'JUMP NOW!';
+  button.classList.add('now');
+  showNews('NOW!');
+  navigator.vibrate?.(300);
+});
+
+// Puts the JUMP button back to normal
+function resetJumpButton() {
+  const button = find('jump-button');
+  button.disabled = true;
+  button.textContent = 'JUMP';
+  button.classList.remove('ready', 'now');
+}
 
 // How a jump went
 socket.on('you:jumped', ({ result, timing }) => {
-  find('jump-button').disabled = true;
-  find('jump-button').classList.remove('ready');
+  resetJumpButton();
 
   const messages = {
     perfect: 'Perfect jump!',
@@ -221,5 +239,8 @@ socket.on('disconnect', () => {
 
 // Reset the boost button whenever a new race begins
 socket.on('race:state', ({ state }) => {
-  if (state === 'trot') find('boost-button').textContent = 'BOOST';
+  if (state === 'trot') {
+    find('boost-button').textContent = 'BOOST';
+    resetJumpButton();
+  }
 });
