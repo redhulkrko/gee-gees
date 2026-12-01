@@ -46,8 +46,10 @@ export default {
     bottom: 1020,
     smallestSize: 1.2,     // how big a horse is drawn at the top (1 = normal size)
     biggestSize: 2,        // how big a horse is drawn at the bottom
-    pictureScale: 5,       // the grass picture is tiny, so it's drawn 5x bigger
-    pictureHeight: 300     // height of the grass picture before it's made bigger
+    pictureScale: 1,       // how much bigger to draw the grass picture (1 = its real size)
+    pictureHeight: 1500    // height of the grass picture in pixels. The grass in it runs from
+                           //   y 509 to 1196, so it fills the screen from 509 down past the bottom,
+                           //   and top / bottom above (560-1020) sit inside it
   },
 
   // ----- How fast the ground scrolls past -----
