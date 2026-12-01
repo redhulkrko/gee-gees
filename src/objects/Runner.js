@@ -18,6 +18,13 @@ export default class Runner extends Phaser.Physics.Arcade.Sprite {
     this.boosting = false;
   }
 
+  // Only play animations that exist, so a missing sheet can't crash the game
+  play(key, ignoreIfPlaying) {
+    const animKey = typeof key === 'string' ? key : key.key;
+    if (!this.scene.anims.exists(animKey)) return this;
+    return super.play(key, ignoreIfPlaying);
+  }
+
   get sheet() {
     return this.texture.key;
   }

@@ -123,7 +123,12 @@ export default class AnimationTestScene extends Phaser.Scene {
     const key = this.currentSheet + '-' + this.animName;
     const settings = config.animations[this.animName];
 
+    this.sprite.anims.stop();
     this.sprite.setTexture(this.currentSheet, 0);
+
+    // Missing sheet or no frames in range: show the message instead of playing
+    if (!this.anims.exists(key)) return;
+
     this.sprite.play({ key, repeat: this.loop ? -1 : settings.repeat });
     this.sprite.anims.timeScale = this.speed;
   }
@@ -195,11 +200,18 @@ export default class AnimationTestScene extends Phaser.Scene {
       this.highlight.setVisible(false);
     }
 
+    const key = this.currentSheet + '-' + this.animName;
     const frameCount = anim ? anim.frames.length : 0;
     const expected = settings.end - settings.start + 1;
-    const warning = frameCount < expected
-      ? `\n⚠ Only ${frameCount} of ${expected} frames found - check start/end`
-      : '';
+    let warning = '';
+
+    if (!this.textures.exists(this.currentSheet)) {
+      warning = `\n⚠ "${this.currentSheet}" didn't load - check its path in config.js`;
+    } else if (!this.anims.exists(key)) {
+      warning = `\n⚠ No frames found for ${settings.start}-${settings.end} - check frame size/numbers`;
+    } else if (frameCount < expected) {
+      warning = `\n⚠ Only ${frameCount} of ${expected} frames found - check start/end`;
+    }
 
     this.info.setText([
       `Sheet:      ${this.currentSheet}`,
