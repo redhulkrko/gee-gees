@@ -42,6 +42,14 @@ export default class LobbyScene extends Phaser.Scene {
     // Instructions at the bottom
     this.startHint = this.add.text(width / 2, 1030, '', textStyle(36, '#ffe066')).setOrigin(0.5);
 
+    // Warn if some pictures are missing and stand-ins are being used
+    const missing = this.registry.get('missingPictures') || [];
+    if (missing.length) {
+      this.add.text(20, 20,
+        `Using stand-in pictures for ${missing.length} missing file(s), e.g. public/${missing[0]}`,
+        { fontFamily: 'Arial', fontSize: '22px', color: '#ffb3b3' });
+    }
+
     // Keyboard: ENTER starts the race (handy for testing without phones)
     this.input.keyboard.on('keydown-ENTER', () => this.startRace());
 
