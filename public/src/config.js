@@ -14,12 +14,12 @@ export default {
 
   // ----- Picture files -----
   files: {
-    horse: 'assets/medres/horse-{n}.png',     // {n} gets swapped for 0, 1, 2 ... 19
+    horse: 'assets/horse-{n}.png',     // {n} gets swapped for 0, 1, 2 ... 19
     horseFrameSize: { width: 245, height: 200 },  // size of ONE picture in a horse sheet
     numberOfHorseSheets: 20,                  // how many horse sheets there are (horse-0 to horse-19)
-    fence: 'assets/lowres/jumpfence1.png',
-    track: 'assets/lowres/grasstrack1.png',
-    finishLine: 'assets/compressed/finishline.png'
+    fence: 'assets/hedge-jump.png',
+    track: 'assets/grass-track.png',
+    finishLine: 'assets/finish-line.png'
   },
 
   // ----- Animations -----
