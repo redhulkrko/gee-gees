@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit a phone screen properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Gee-Gees</title>
+  <link rel="stylesheet" href="/play/phone.css">
+</head>
+<body>
+
+  <!--
+    The phone controller. It has several "screens" (sections).
+    Only one is shown at a time: phone.js hides and shows them.
+  -->
+
+  <!-- 1. JOIN: type the code from the TV and your name -->
+  <section id="join-screen">
+    <h1>GEE-GEES</h1>
+    <label>Room code
+      <input id="code-box" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD">
+    </label>
+    <label>Your name
+      <input id="name-box" maxlength="12" autocomplete="off" placeholder="Name">
+    </label>
+    <button id="join-button">Join</button>
+    <p id="join-error" class="error"></p>
+  </section>
+
+  <!-- 2. LOBBY: waiting for the race. Pick auto or manual jumping -->
+  <section id="lobby-screen" hidden>
+    <h2 id="welcome"></h2>
+
+    <p>How do you want to jump the fences?</p>
+    <div class="choice">
+      <button id="auto-button" class="picked">Auto</button>
+      <button id="manual-button">Manual</button>
+    </div>
+    <p id="jump-explainer" class="small"></p>
+
+    <!-- Only the VIP (first person to join) sees this button -->
+    <button id="start-button" class="big" hidden>Everybody's in!</button>
+    <p id="waiting-text" class="small">Waiting for the VIP to start the race...</p>
+  </section>
+
+  <!-- 3. RACE: the controls -->
+  <section id="race-screen" hidden>
+    <h2 id="horse-text"></h2>
+    <p id="news-text" class="news">Trotting to the start...</p>
+
+    <button id="jump-button" class="big jump" hidden disabled>JUMP</button>
+    <button id="boost-button" class="big boost" disabled>BOOST</button>
+    <p class="small">You only get one boost, so save it!</p>
+  </section>
+
+  <!-- 4. RESULTS: how you did -->
+  <section id="results-screen" hidden>
+    <h2>Race over!</h2>
+    <p id="result-text" class="news"></p>
+    <button id="lobby-button" class="big" hidden>Back to the lobby</button>
+    <p id="results-waiting" class="small">Waiting for the VIP...</p>
+  </section>
+
+  <!-- 5. ENDED: the TV closed or the connection was lost -->
+  <section id="ended-screen" hidden>
+    <h2 id="ended-text">The game has ended</h2>
+    <button onclick="location.reload()">Join again</button>
+  </section>
+
+  <!-- Lets the phone talk to the server -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/play/phone.js"></script>
+</body>
+</html>

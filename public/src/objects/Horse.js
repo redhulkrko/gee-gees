@@ -16,6 +16,10 @@
 //   'retired'      - given up, quickly drops back off the screen
 //   'fallen'       - fell at a fence, the grass carries it off the screen
 //   'finished'     - crossed the finish line
+//
+// A horse can belong to a PLAYER (someone on a phone). Then it has a
+// name label, one boost, and either auto or manual jumping.
+// Horses without a player are run by the computer.
 // ============================================================
 
 import config from '../config.js';
@@ -23,6 +27,7 @@ import config from '../config.js';
 // Short names for the settings this file uses a lot
 const settings = config.horse;
 const chances = config.jumpChances;
+const playerSettings = config.players;
 
 export default class Horse extends Phaser.GameObjects.Sprite {
 
@@ -52,8 +57,66 @@ export default class Horse extends Phaser.GameObjects.Sprite {
     this.personalLegSpeed = Phaser.Math.FloatBetween(...settings.legSpeedRange);
     this.sectionLegSpeed = 1;    // extra leg speed for the current part of the race
 
+    // Player stuff (stays empty for computer horses)
+    this.player = null;          // { id, name, jumpMode } of the person controlling it
+    this.jumpMode = 'auto';      // 'auto' = jumps by itself, 'manual' = player presses JUMP
+    this.boostUsed = false;      // each player gets one boost per race
+    this.boostEndsAt = 0;        // game time when the current boost runs out
+    this.nameLabel = null;       // the name shown above the horse
+
     this.playAnimation('trot');
     this.updateSizeAndLayer();
+  }
+
+  // Hands this horse to a player.
+  //   player - { id, name, jumpMode } from the phone
+  giveToPlayer(player) {
+    this.player = player;
+    this.jumpMode = player.jumpMode;
+
+    // Their name, floating above the horse
+    this.nameLabel = this.scene.add.text(this.x, this.y, player.name, {
+      fontFamily: 'Arial Black, Arial, sans-serif',
+      fontSize: '30px',
+      color: '#ffffff',
+      stroke: '#000000',
+      strokeThickness: 6
+    }).setOrigin(0.5, 1).setDepth(10000);   // 10000 = always on top
+
+    this.updateSizeAndLayer();
+  }
+
+  // The player left the game: the computer takes over this horse
+  playerLeft() {
+    this.jumpMode = 'auto';
+  }
+
+  // Is a boost happening right now?
+  isBoosting() {
+    return this.scene.time.now < this.boostEndsAt;
+  }
+
+  // The player pressed BOOST. Works once per race, only while racing.
+  // Gives back true if it worked.
+  useBoost() {
+    if (!this.player || this.boostUsed || !this.isStillRacing()) return false;
+
+    this.boostUsed = true;
+    this.boostEndsAt = this.scene.time.now + playerSettings.boostTime;
+    this.forwardSpeed += playerSettings.boostAmount;
+
+    // Legs go faster and the name turns yellow while boosting
+    this.anims.timeScale *= 1.4;
+    this.nameLabel?.setColor('#ffe066');
+
+    this.scene.time.delayedCall(playerSettings.boostTime, () => {
+      if (!this.active) return;
+      this.nameLabel?.setColor('#ffffff');
+      if (this.isStillRacing()) this.anims.timeScale = this.personalLegSpeed * this.sectionLegSpeed;
+    });
+
+    console.log(`${this.player.name} boosted!`);
+    return true;
   }
 
   // Is this horse still racing? (Not hurt, fallen, retired or finished)
@@ -126,6 +189,9 @@ export default class Horse extends Phaser.GameObjects.Sprite {
         // Don't let it get too fast or too slow
         this.forwardSpeed = Phaser.Math.Clamp(this.forwardSpeed, settings.slowestSpeed, settings.fastestSpeed);
 
+        // Boosting: extra speed on top, until the boost runs out
+        if (this.isBoosting()) this.forwardSpeed += playerSettings.boostAmount;
+
         // Wander up or down the track a little, at random
         this.upDownSpeed = Phaser.Math.Between(-settings.maxUpDownSpeed, settings.maxUpDownSpeed);
         break;
@@ -156,7 +222,13 @@ export default class Horse extends Phaser.GameObjects.Sprite {
   // The horse has reached a fence: jump it, then roll the dice for good or bad luck.
   //   fence        - the fence it's jumping
   //   allowBadLuck - false when only a few horses are left, so nobody else drops out
-  jumpFence(fence, allowBadLuck) {
+  //   timing       - how the jump was timed:
+  //                    'auto'    - computer horse or auto-jumping player (normal luck)
+  //                    'perfect' - manual player pressed JUMP right at the fence (can't fall)
+  //                    'early'   - manual player pressed JUMP a bit early (normal luck)
+  //                    'missed'  - manual player didn't press JUMP in time (more likely to fall)
+  // Gives back what happened: 'fell', 'stumbled', 'perfect' or 'cleared'
+  jumpFence(fence, allowBadLuck, timing = 'auto') {
     this.lastFenceJumped = fence;
     this.playAnimation('jump');
 
@@ -169,17 +241,31 @@ export default class Horse extends Phaser.GameObjects.Sprite {
       }
     });
 
-    // Fall?
-    if (allowBadLuck && Math.random() < chances.fall) {
+    // Fall? A perfect jump never falls; a missed one falls far more often
+    let fallChance = chances.fall;
+    if (timing === 'perfect') fallChance = 0;
+    if (timing === 'missed') fallChance = playerSettings.missedJumpFallChance;
+
+    if (allowBadLuck && Math.random() < fallChance) {
       this.status = 'fallen';
       this.upDownSpeed = 0;
+      this.nameLabel?.setColor('#ff6666');
       console.log(`Horse ${this.number} fell`);
-      return;
+      return 'fell';
     }
 
-    // Stumble (lose lots of speed), or land and pick a random new speed
-    if (Math.random() < chances.stumble) {
+    // How it lands:
+    //   perfect - a speed boost
+    //   missed  - always stumbles
+    //   others  - might stumble, otherwise a random new speed
+    let result = 'cleared';
+
+    if (timing === 'perfect') {
+      this.forwardSpeed = Phaser.Math.Between(...playerSettings.perfectJumpSpeed);
+      result = 'perfect';
+    } else if (timing === 'missed' || Math.random() < chances.stumble) {
       this.forwardSpeed = Phaser.Math.Between(-100, -10);
+      result = 'stumbled';
     } else {
       this.forwardSpeed = Phaser.Math.Between(-30, 50);
     }
@@ -195,6 +281,8 @@ export default class Horse extends Phaser.GameObjects.Sprite {
     } else if (nearTheBack && Math.random() < chances.secondWind) {
       this.changeStatusLater('secondWind', 'got a second wind');
     }
+
+    return result;
   }
 
   // Waits a random time, then changes the horse's status
@@ -210,6 +298,7 @@ export default class Horse extends Phaser.GameObjects.Sprite {
 
       this.status = newStatus;
       console.log(`Horse ${this.number} ${message}`);
+      this.scene.horseStatusChanged(this, message);   // lets the race tell the player's phone
 
       // A retiring horse's legs slow down a bit
       if (newStatus === 'retired') this.anims.timeScale = this.personalLegSpeed * 0.9;
@@ -269,5 +358,14 @@ export default class Horse extends Phaser.GameObjects.Sprite {
     this.setScale(Phaser.Math.Linear(smallestSize, biggestSize, howFarDown));
     this.y = this.laneY;
     this.setDepth(this.laneY);   // "depth" = drawing layer. Bigger number = in front
+
+    // Keep the name label just above the horse's head
+    this.nameLabel?.setPosition(this.x, this.y - this.displayHeight * 0.8);
+  }
+
+  // Runs when the horse is removed: take its name label with it
+  destroy(fromScene) {
+    this.nameLabel?.destroy();
+    super.destroy(fromScene);
   }
 }
