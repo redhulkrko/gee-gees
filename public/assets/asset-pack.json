@@ -1,0 +1,208 @@
+{
+    "main": {
+        "files": [
+            {
+                "type": "spritesheet",
+                "key": "geegee0",
+                "url": "assets/horse-0.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee1",
+                "url": "assets/horse-1.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee2",
+                "url": "assets/horse-2.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee3",
+                "url": "assets/horse-3.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee4",
+                "url": "assets/horse-4.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee5",
+                "url": "assets/horse-5.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee6",
+                "url": "assets/horse-6.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee7",
+                "url": "assets/horse-7.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee8",
+                "url": "assets/horse-8.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee9",
+                "url": "assets/horse-9.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee10",
+                "url": "assets/horse-10.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee11",
+                "url": "assets/horse-11.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee12",
+                "url": "assets/horse-12.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee13",
+                "url": "assets/horse-13.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee14",
+                "url": "assets/horse-14.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee15",
+                "url": "assets/horse-15.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee16",
+                "url": "assets/horse-16.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee17",
+                "url": "assets/horse-17.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee18",
+                "url": "assets/horse-18.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "geegee19",
+                "url": "assets/horse-19.png",
+                "frameConfig": {
+                    "frameWidth": 245,
+                    "frameHeight": 200
+                }
+            },
+            {
+                "type": "image",
+                "key": "fence",
+                "url": "assets/hedge-jump.png"
+            },
+            {
+                "type": "image",
+                "key": "track",
+                "url": "assets/grass-track.png"
+            },
+            {
+                "type": "image",
+                "key": "finishLine",
+                "url": "assets/finish-line.png"
+            }
+        ]
+    },
+    "meta": {
+        "app": "Phaser Editor 2D - Asset Pack Editor",
+        "contentType": "phasereditor2d.pack.core.AssetContentType",
+        "url": "https://phaser.io/editor",
+        "version": 2,
+        "showAllFilesInBlocks": false
+    }
+}

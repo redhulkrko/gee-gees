@@ -46,7 +46,7 @@ export default class LobbyScene extends Phaser.Scene {
     const missing = this.registry.get('missingPictures') || [];
     if (missing.length) {
       this.add.text(20, 20,
-        `Using stand-in pictures for ${missing.length} missing file(s), e.g. public/${missing[0]}`,
+        `Using stand-in pictures for ${missing.length} missing picture(s), e.g. "${missing[0]}". Check public/assets/asset-pack.json`,
         { fontFamily: 'Arial', fontSize: '22px', color: '#ffb3b3' });
     }
 

@@ -15,24 +15,9 @@ export default class LoadingScene extends Phaser.Scene {
   // preload() runs first, automatically. Anything loaded here is
   // ready to use by the time create() runs.
   preload() {
-    const { files } = config;
-
-    // Size of one picture in a horse sheet, so Phaser can cut the sheet up
-    const frameSize = {
-      frameWidth: files.horseFrameSize.width,
-      frameHeight: files.horseFrameSize.height
-    };
-
-    // Load every horse sheet. Each gets a name: 'geegee0', 'geegee1' ...
-    for (let number = 0; number < files.numberOfHorseSheets; number++) {
-      const filePath = files.horse.replace('{n}', number);
-      this.load.spritesheet('geegee' + number, filePath, frameSize);
-    }
-
-    // Load the other pictures, each with a name to use later
-    this.load.image('fence', files.fence);
-    this.load.image('track', files.track);
-    this.load.image('finishLine', files.finishLine);
+    // Every picture is listed in one "asset pack" file. Phaser Editor reads
+    // and edits this file too, so pictures added in the editor load here.
+    this.load.pack('main', 'assets/asset-pack.json');
   }
 
   // create() runs automatically once everything has loaded
@@ -43,10 +28,12 @@ export default class LoadingScene extends Phaser.Scene {
     // Which scene to open, from the end of the address:
     //   ?test    - the animation test scene (check frame numbers)
     //   ?layout  - the layout editor (line up the track, fences and finish line)
+    //   ?playground - the example scene made in Phaser Editor (src/editor/Playground.scene)
     //   nothing  - the lobby (the waiting room), for a normal game
     const address = new URLSearchParams(window.location.search);
     if (address.has('test')) this.scene.start('AnimationTestScene');
     else if (address.has('layout')) this.scene.start('LayoutScene');
+    else if (address.has('playground')) this.scene.start('Playground');
     else this.scene.start('LobbyScene');
   }
 
@@ -58,14 +45,14 @@ export default class LoadingScene extends Phaser.Scene {
     for (let number = 0; number < config.files.numberOfHorseSheets; number++) {
       if (!this.textures.exists('geegee' + number)) {
         this.drawStandInHorse(number);
-        missing.push(config.files.horse.replace('{n}', number));
+        missing.push('geegee' + number);
       }
     }
 
     // Fence: a brown block. Grass: green with a dark stripe. Finish line: a white bar
-    if (!this.textures.exists('fence')) { this.drawBlock('fence', 40, 60, 0x8b5a2b); missing.push(config.files.fence); }
-    if (!this.textures.exists('track')) { this.drawGrass(); missing.push(config.files.track); }
-    if (!this.textures.exists('finishLine')) { this.drawBlock('finishLine', 30, 400, 0xffffff); missing.push(config.files.finishLine); }
+    if (!this.textures.exists('fence')) { this.drawBlock('fence', 40, 60, 0x8b5a2b); missing.push('fence'); }
+    if (!this.textures.exists('track')) { this.drawGrass(); missing.push('track'); }
+    if (!this.textures.exists('finishLine')) { this.drawBlock('finishLine', 30, 400, 0xffffff); missing.push('finishLine'); }
 
     // Remember what's missing, so the lobby can mention it
     this.registry.set('missingPictures', missing);

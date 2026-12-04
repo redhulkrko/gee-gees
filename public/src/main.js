@@ -11,6 +11,7 @@ import LobbyScene from './scenes/LobbyScene.js';
 import RaceScene from './scenes/RaceScene.js';
 import AnimationTestScene from './scenes/AnimationTestScene.js';
 import LayoutScene from './scenes/LayoutScene.js';
+import Playground from './editor/Playground.js';   // made in Phaser Editor
 
 new Phaser.Game({
   type: Phaser.AUTO,              // let Phaser pick the best way to draw
@@ -26,5 +27,6 @@ new Phaser.Game({
   //   Loading -> Lobby (waiting room) -> Race -> back to Lobby
   //   AnimationTest is only used when the address ends with ?test
   //   Layout is only used when the address ends with ?layout
-  scene: [LoadingScene, LobbyScene, RaceScene, AnimationTestScene, LayoutScene]
+  //   Playground (made in Phaser Editor) is only used when it ends with ?playground
+  scene: [LoadingScene, LobbyScene, RaceScene, AnimationTestScene, LayoutScene, Playground]
 });

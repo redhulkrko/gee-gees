@@ -8,6 +8,13 @@
   </style>
   <!-- The game engine -->
   <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.min.js"></script>
+  <!--
+    Scenes made in Phaser Editor say: import Phaser from "phaser"
+    This "import map" tells the browser where "phaser" is: our small bridge file
+  -->
+  <script type="importmap">
+    { "imports": { "phaser": "/src/phaser-module.js" } }
+  </script>
   <!-- Lets the TV talk to the server (the server provides this file) -->
   <script src="/socket.io/socket.io.js"></script>
 </head>

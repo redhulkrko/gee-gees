@@ -12,14 +12,13 @@ export default {
   width: 1920,
   height: 1080,
 
-  // ----- Picture files -----
+  // ----- Pictures -----
+  // The picture FILES are listed in public/assets/asset-pack.json
+  // (edit that in Phaser Editor's Asset Pack Editor, or by hand).
+  // These settings are what the code needs to know about them.
   files: {
-    horse: 'assets/horse-{n}.png',     // {n} gets swapped for 0, 1, 2 ... 19
     horseFrameSize: { width: 245, height: 200 },  // size of ONE picture in a horse sheet
-    numberOfHorseSheets: 20,                  // how many horse sheets there are (horse-0 to horse-19)
-    fence: 'assets/hedge-jump.png',
-    track: 'assets/grass-track.png',
-    finishLine: 'assets/finish-line.png'
+    numberOfHorseSheets: 20                      // horses are named geegee0 ... geegee19 in the pack
   },
 
   // ----- Animations -----

@@ -54,7 +54,7 @@ export default class AnimationTestScene extends Phaser.Scene {
 
     // No horse pictures at all? Say so and stop
     if (this.sheetNames.length === 0) {
-      this.infoText.setText(`No horse pictures found.\nPut them at: ${config.files.horse}`);
+      this.infoText.setText("No horse pictures found.\nCheck the horses (geegee0, geegee1...) in public/assets/asset-pack.json");
       return;
     }
 

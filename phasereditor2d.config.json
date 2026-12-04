@@ -1,0 +1,9 @@
+{
+    "plugins": [],
+    "scripts": [],
+    "skip": [
+        "node_modules",
+        "dist"
+    ],
+    "playUrl": "http://localhost:3000"
+}
